@@ -3,22 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dr. Qingzhou Zhang — Computational Systems Biology & Omics Consulting</title>
-    <meta name="description" content="Predictive computational biology and omics consulting for academic laboratories and biopharma R&D. Single-cell, scMultiome, ML classifiers, regulatory network reconstruction. Fixed-price, defined deliverables.">
+    <title>Dr. Qingzhou Zhang — Computational biology consulting</title>
+    <meta name="description" content="Fixed-scope computational biology consulting for academic labs with complex omics data and limited computational bandwidth. Clear analysis, validation, figures, and next-step decisions.">
 
     <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PGDHXRC5B"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
 
-    gtag('config', 'G-5PGDHXRC5B');
-    </script>
     <style>
         /* ===== CSS Reset & Design Tokens ===== */
         *, *::before, *::after {
@@ -295,6 +287,7 @@
             position: relative;
             width: 100%;
             z-index: 2;
+            min-height: 590px;
         }
 
         .hero-slide {
@@ -311,6 +304,19 @@
             align-items: center;
             opacity: 1;
             transform: translateY(0);
+            min-height: 520px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            min-height: 2.24em;
+            display: flex;
+            align-items: center;
         }
 
         .hero-slider-nav {
@@ -693,6 +699,9 @@
         .sc-span-6 { grid-column: span 6; }
         /* Card 3 & 4: 6 cols each */
         .sc-span-6-alt { grid-column: span 6; }
+
+        /* Secondary predictive modelling is not part of the current public offer. */
+        #services .service-card.service-secondary { display: none; }
 
         .sc-flagship {
             border: 1.5px solid var(--accent-border);
@@ -1169,7 +1178,7 @@
 
         /* ===== Responsive Breakpoints ===== */
         @media (max-width: 960px) {
-            .hero-grid {
+            .hero-slide.active {
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
@@ -1197,6 +1206,40 @@
         }
 
         @media (max-width: 768px) {
+            .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .header-inner {
+                gap: 10px;
+            }
+
+            .brand {
+                min-width: 0;
+                font-size: 0.92rem;
+            }
+
+            .brand span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .header-actions {
+                gap: 6px;
+                flex-shrink: 0;
+            }
+
+            .header-actions > .btn-icon:not(.menu-toggle) {
+                display: none;
+            }
+
+            .btn-cta-nav {
+                padding: 8px 10px;
+                font-size: 0.76rem;
+            }
+
             .nav-links {
                 display: none;
                 position: absolute;
@@ -1224,12 +1267,346 @@
                 padding: 110px 0 60px;
             }
 
+            .hero-slider-wrapper,
+            .hero-slide.active {
+                min-height: 0;
+            }
+
+            .hero-slide.active {
+                gap: 30px;
+                min-height: 620px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 10vw, 2.8rem);
+                min-height: 2.24em;
+            }
+
+            .hero-sub {
+                font-size: 1rem;
+                line-height: 1.55;
+                margin-bottom: 24px;
+            }
+
+            .hero-actions {
+                gap: 10px;
+                margin-bottom: 0;
+            }
+
+            .hero-actions .btn-primary,
+            .hero-actions .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-artifact {
+                margin-top: 0;
+            }
+
+            .hero-slider-nav {
+                margin-top: 26px;
+                gap: 10px;
+            }
+
+            .slider-indicators {
+                flex-wrap: nowrap;
+            }
+
+            .slide-indicator {
+                width: 12px;
+                height: 12px;
+                padding: 0;
+                border-radius: 50%;
+                overflow: hidden;
+                color: transparent;
+                background: rgba(255, 255, 255, 0.2);
+            }
+
+            .slide-indicator .ind-num,
+            .slide-indicator .ind-label {
+                display: none;
+            }
+
+            .slide-indicator.active {
+                background: #60a5fa;
+            }
+
+            .scoper-box {
+                padding: 24px 18px;
+            }
+
+            .scoper-right {
+                padding: 18px;
+            }
+
+            .result-row {
+                display: block;
+            }
+
+            .result-v {
+                display: block;
+                text-align: left;
+                margin-top: 4px;
+            }
+
+            .footer-nav {
+                flex-wrap: wrap;
+                gap: 12px 16px;
+            }
+
             .section {
                 padding: 64px 0;
             }
 
             .contact-panel {
                 padding: 40px 20px;
+            }
+        }
+
+        /* ===== Aurora Glass presentation layer ===== */
+        :root {
+            --bg-page: #07111f;
+            --bg-surface: rgba(18, 39, 57, 0.72);
+            --bg-subtle: rgba(255, 255, 255, 0.05);
+            --bg-subtle-hover: rgba(255, 255, 255, 0.09);
+            --border: rgba(174, 221, 236, 0.14);
+            --border-strong: rgba(174, 221, 236, 0.24);
+            --text-main: #e8f0f7;
+            --text-muted: rgba(210, 227, 236, 0.72);
+            --text-faint: rgba(210, 227, 236, 0.5);
+            --accent: #8ee7ef;
+            --accent-hover: #b6f4f7;
+            --accent-subtle: rgba(142, 231, 239, 0.1);
+            --accent-border: rgba(142, 231, 239, 0.3);
+            --purple: #8ee7ef;
+            --emerald: #8ee7ef;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 22px;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse 70% 45% at 12% 8%, rgba(29, 142, 174, 0.16), transparent 68%),
+                radial-gradient(ellipse 60% 42% at 88% 22%, rgba(76, 91, 190, 0.14), transparent 70%),
+                #07111f;
+            color: #e8f0f7;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.16;
+            background-image: radial-gradient(rgba(255,255,255,0.18) 0.6px, transparent 0.6px);
+            background-size: 5px 5px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        .site-header {
+            background: rgba(7, 17, 31, 0.66);
+            border-bottom-color: rgba(174, 221, 236, 0.12);
+        }
+
+        #theme-toggle { display: none; }
+
+        body.dark .site-header {
+            background: rgba(7, 17, 31, 0.66);
+        }
+
+        .brand, h1, h2, h3, h4, h5,
+        .nav-link, .btn-icon, .contact-chip,
+        .service-card h3, .sc-price-tag, .result-v {
+            color: #e8f0f7;
+        }
+
+        .nav-link { color: rgba(220, 236, 244, 0.68); }
+        .nav-link:hover { color: #8ee7ef; }
+
+        .hero {
+            background: transparent;
+            border-bottom-color: rgba(174, 221, 236, 0.12);
+        }
+
+        .hero-mesh {
+            background-image:
+                radial-gradient(ellipse 55% 70% at 18% 30%, rgba(39, 193, 190, 0.22), transparent 68%),
+                radial-gradient(ellipse 48% 62% at 84% 18%, rgba(67, 132, 157, 0.16), transparent 72%),
+                radial-gradient(ellipse 55% 45% at 58% 90%, rgba(34, 104, 193, 0.16), transparent 72%);
+            filter: blur(8px);
+        }
+
+        .hero-artifact, .service-card, .scoper-box, .contact-panel {
+            background: linear-gradient(145deg, rgba(22, 43, 62, 0.72), rgba(10, 25, 42, 0.54));
+            border-color: rgba(172, 224, 235, 0.16);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .past-work-card, .profile-panel {
+            background: transparent;
+            border-color: rgba(174, 221, 236, 0.12);
+            box-shadow: none;
+        }
+
+        .service-card:hover, .contact-chip:hover {
+            border-color: rgba(142, 231, 239, 0.46);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28), 0 0 28px rgba(55, 193, 202, 0.12);
+        }
+
+        .trust-strip, .section-subtle, .site-footer {
+            background: transparent;
+            border-color: rgba(174, 221, 236, 0.12);
+        }
+
+        .trust-item {
+            background: transparent;
+            border: 0;
+        }
+
+        .trust-icon {
+            background: rgba(142, 231, 239, 0.08);
+            border-color: rgba(142, 231, 239, 0.28);
+            color: #8ee7ef;
+        }
+
+        .trust-text { color: #d9eef1; }
+        .trust-sub { color: rgba(210, 227, 236, 0.58); }
+
+        .section-eyebrow, .mono-tag {
+            color: #8ee7ef;
+        }
+
+        .badge, .slide-indicator, .pill-btn {
+            text-transform: none;
+        }
+
+        .badge {
+            border-radius: 9px;
+        }
+
+        .sc-bullets {
+            padding-left: 1.1rem;
+        }
+
+        @media (prefers-reduced-transparency: reduce) {
+            .hero-artifact, .service-card, .scoper-box, .contact-panel {
+                background: #102638;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .trust-item, .scoper-right, .pub-item, .contact-chip,
+        .pill-btn, .btn-icon {
+            background: rgba(255, 255, 255, 0.045);
+            border-color: rgba(174, 221, 236, 0.14);
+        }
+
+        .trust-text, .section-intro p, .sc-desc, .about-text p,
+        .pwc-analysis p, .sc-bullets, .contact-panel p,
+        .email-direct, .result-k { color: rgba(210, 227, 236, 0.7); }
+
+        .accent, .section-eyebrow, .mono-tag { color: #8ee7ef; }
+        .btn-primary, .btn-cta-nav {
+            background: #277d86;
+            color: #f2fbfc !important;
+            border: 1px solid rgba(178, 239, 241, 0.24);
+            box-shadow: 0 8px 24px rgba(20, 88, 99, 0.22), inset 0 1px 0 rgba(255,255,255,0.12);
+        }
+
+        .btn-primary:hover, .btn-cta-nav:hover {
+            background: #31939b;
+            box-shadow: 0 10px 28px rgba(20, 88, 99, 0.3), inset 0 1px 0 rgba(255,255,255,0.16);
+        }
+
+        .btn-primary:active, .btn-cta-nav:active, .btn-outline:active, .pill-btn:active {
+            transform: translateY(1px) scale(0.99);
+        }
+
+        .btn-outline {
+            border-color: rgba(178, 239, 241, 0.28);
+            background: rgba(18, 39, 57, 0.48);
+            color: #d9eef1 !important;
+        }
+
+        .btn-outline:hover { background: rgba(142, 231, 239, 0.1); }
+
+        .badge, .badge-core, .badge-adv {
+            background: rgba(142, 231, 239, 0.07);
+            color: #a9edf0;
+            border-color: rgba(142, 231, 239, 0.28);
+        }
+
+        .pill-btn.active {
+            background: rgba(55, 150, 157, 0.32);
+            color: #dffbfd;
+            border-color: rgba(142, 231, 239, 0.52);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .pill-btn:hover {
+            background: rgba(142, 231, 239, 0.1);
+            border-color: rgba(142, 231, 239, 0.38);
+            color: #e8fbfc;
+        }
+
+        .sc-flagship, .contact-panel { border-color: rgba(142, 231, 239, 0.28); }
+        .sc-flagship { background: linear-gradient(145deg, rgba(25, 62, 78, 0.74), rgba(16, 35, 57, 0.58)); }
+
+        .footer-nav a, .email-direct a { color: #8ee7ef; }
+
+        @media (max-width: 768px) {
+            .nav-links { background: rgba(7, 17, 31, 0.94); border-bottom-color: rgba(174, 221, 236, 0.14); }
+            .hero-artifact { margin-top: 8px; }
+            .service-card, .past-work-card, .scoper-box, .contact-panel { border-radius: 18px; }
+        }
+
+        .trust-item { background: transparent; border: 0; }
+        .trust-icon { background: rgba(20, 73, 84, 0.42); border-color: rgba(142, 231, 239, 0.34); color: #8ee7ef; }
+
+        /* Keep small identity and status elements within the muted accent system. */
+        .brand-avatar {
+            background: rgba(39, 125, 134, 0.72);
+            color: #dffbfd;
+            border: 1px solid rgba(142, 231, 239, 0.34);
+            box-shadow: 0 6px 18px rgba(20, 96, 108, 0.22);
+        }
+        .sc-icon {
+            background: rgba(20, 73, 84, 0.32);
+            border-color: rgba(142, 231, 239, 0.22);
+        }
+        .badge-adv {
+            background: rgba(142, 231, 239, 0.08);
+            color: #a9edf0;
+            border-color: rgba(142, 231, 239, 0.28);
+        }
+
+        .metric-tile .v {
+            white-space: nowrap;
+            font-size: clamp(0.76rem, 1.4vw, 0.88rem);
+        }
+
+        .service-flow {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .service-flow {
+                white-space: normal;
             }
         }
     </style>
@@ -1246,7 +1623,7 @@
 
             <nav class="nav-links" id="nav-links">
                 <a href="#services" class="nav-link">Services</a>
-                <a href="#work" class="nav-link">Past Work</a>
+                <a href="#work" class="nav-link">Examples</a>
                 <a href="#scoper" class="nav-link">Scope Estimator</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#contact" class="nav-link">Contact</a>
@@ -1282,17 +1659,17 @@
                             <span class="pulse-dot"></span>
                             Predictive Systems Biology
                         </div>
-                        <h1>I predict what your cells will decide.</h1>
+                        <h1>Data-rich.<br>Decision-poor.</h1>
                         <p class="hero-sub">
-                            From raw multi-modal omics to causal cell-fate decisions. Quantitative analysis services for academic labs and biopharma R&amp;D &mdash; single-cell, ML classifiers, and regulatory networks.
+                            I help research labs turn complex omics data into reproducible findings and a clear next step.
                         </p>
                         <div class="hero-actions">
                             <a class="btn-primary" href="https://calendly.com/zqzneptune/30min" target="_blank" rel="noopener">
-                                Book a 30-min scoping call
+                                Discuss a current project
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </a>
                             <a class="btn-outline" href="#work">
-                                Explore past work
+                                See the service framework
                             </a>
                         </div>
                     </div>
@@ -1316,12 +1693,12 @@
                                 <span class="v">scMultiome</span>
                             </div>
                             <div class="metric-tile">
-                                <span class="k">FATE MARGIN</span>
-                                <span class="v">0.84 &pm; 0.03</span>
+                                <span class="k">DECISION OUTPUT</span>
+                                <span class="v">Interpretable</span>
                             </div>
                             <div class="metric-tile">
                                 <span class="k">REPRODUCIBILITY</span>
-                                <span class="v">100% Conda</span>
+                                <span class="v">Reproducible</span>
                             </div>
                         </div>
                     </div>
@@ -1334,17 +1711,17 @@
                             <span class="pulse-dot"></span>
                             Spatial Omics &middot; 3D Genome
                         </div>
-                        <h1>Map cellular niches &amp; 3D chromatin wiring.</h1>
+                        <h1>More signals. Fewer answers.</h1>
                         <p class="hero-sub">
-                            Subcellular spatial deconvolution (Visium HD / Xenium), ligand-receptor microenvironment signaling, and Hi-C chromatin loop reconstruction in intact disease tissue.
+                            Integrate cell states, spatial context, biomarkers, and molecular layers without hiding uncertainty.
                         </p>
                         <div class="hero-actions">
                             <a class="btn-primary" href="#scoper">
-                                Scope a Spatial Project
+                                Review your data
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </a>
                             <a class="btn-outline" href="#work">
-                                Explore Modalities
+                                See the deliverables
                             </a>
                         </div>
                     </div>
@@ -1386,17 +1763,17 @@
                             <span class="pulse-dot"></span>
                             Machine Learning &middot; Virtual Screening
                         </div>
-                        <h1>Deploy validated novel ML models.</h1>
+                        <h1>Find what is worth validating.</h1>
                         <p class="hero-sub">
-                            Train classifiers for rare cell states across 100+ public datasets, prioritize drug target vulnerabilities, and model in silico perturbation responses.
+                            Move from long candidate lists to ranked mechanisms, defensible biomarkers, and focused experiments.
                         </p>
                         <div class="hero-actions">
                             <a class="btn-primary" href="#scoper">
-                                Scope an ML Project
+                                Scope the next step
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </a>
                             <a class="btn-outline" href="https://calendly.com/zqzneptune/30min" target="_blank" rel="noopener">
-                                Book Scoping Call
+                                Contact me
                             </a>
                         </div>
                     </div>
@@ -1420,8 +1797,8 @@
                                 <span class="v">HPC-Scale ML</span>
                             </div>
                             <div class="metric-tile">
-                                <span class="k">PR-AUC SCORE</span>
-                                <span class="v">0.941 &plusmn; 0.01</span>
+                                <span class="k">VALIDATION</span>
+                                <span class="v">Out-of-sample</span>
                             </div>
                             <div class="metric-tile">
                                 <span class="k">IN SILICO HITS</span>
@@ -1439,15 +1816,15 @@
                     <div class="slider-indicators">
                         <button class="slide-indicator active" onclick="goHeroSlide(0)">
                             <span class="ind-num">01</span>
-                            <span class="ind-label">Cell Fate Decisions</span>
+                            <span class="ind-label">Decision clarity</span>
                         </button>
                         <button class="slide-indicator" onclick="goHeroSlide(1)">
                             <span class="ind-num">02</span>
-                            <span class="ind-label">Spatial &middot; 3D Genomics</span>
+                            <span class="ind-label">Integrated signals</span>
                         </button>
                         <button class="slide-indicator" onclick="goHeroSlide(2)">
                             <span class="ind-num">03</span>
-                            <span class="ind-label">ML &middot; Virtual Screening</span>
+                            <span class="ind-label">Validation priorities</span>
                         </button>
                     </div>
                     <button class="slider-arrow next" onclick="nextHeroSlide()" aria-label="Next Slide">
@@ -1466,8 +1843,8 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                     </div>
                     <div>
-                        <span class="trust-text">Demonstrated Track Record</span>
-                        <span class="trust-sub">North American &amp; European labs</span>
+                        <span class="trust-text">Built for research labs</span>
+                        <span class="trust-sub">Academic and hospital research</span>
                     </div>
                 </div>
 
@@ -1476,8 +1853,8 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                     </div>
                     <div>
-                        <span class="trust-text">Tier-1 Publications</span>
-                        <span class="trust-sub">Nature Biotech &middot; Mol Cell &middot; Nat Comms</span>
+                        <span class="trust-text">Scientist-to-scientist support</span>
+                        <span class="trust-sub">Research questions before method lists</span>
                     </div>
                 </div>
 
@@ -1486,18 +1863,8 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                     </div>
                     <div>
-                        <span class="trust-text">Fixed-Price Proposal</span>
-                        <span class="trust-sub">No hourly creep &middot; Defined milestones</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    </div>
-                    <div>
-                        <span class="trust-text">48-Hr Scoping Response</span>
-                        <span class="trust-sub">Confidential evaluation under NDA</span>
+                        <span class="trust-text">Fixed-scope proposal</span>
+                        <span class="trust-sub">Clear milestones, limitations, and handoff</span>
                     </div>
                 </div>
             </div>
@@ -1507,9 +1874,9 @@
         <section id="services" class="section section-subtle">
             <div class="container">
                 <div class="section-intro">
-                    <span class="section-eyebrow">Service Offerings</span>
-                    <h2>Structured packages designed for publication impact.</h2>
-                    <p>Scoping call &rarr; Written fixed-price proposal &rarr; Milestone execution &rarr; Figure-ready deliverables with reproducible pipelines.</p>
+                    <span class="section-eyebrow">How a project starts</span>
+                    <h2>Turn complex data into a clear research decision.</h2>
+                    <p class="service-flow">Current question &rarr; data and feasibility review &rarr; fixed-scope proposal &rarr; reproducible analysis and decision-ready deliverables.</p>
                 </div>
 
                 <div class="services-bento">
@@ -1517,24 +1884,62 @@
                     <div class="service-card sc-span-6">
                         <div>
                             <div class="sc-header">
+                                <div class="sc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div>
+                                <span class="badge badge-core">Grant planning</span>
+                            </div>
+                            <h3>Grant-ready preliminary evidence</h3>
+                            <p class="sc-desc">Use public data to test a new research direction and build credible preliminary evidence before committing to a larger study or grant proposal.</p>
+                            <ul class="sc-bullets">
+                                <li>Identify suitable public cohorts and datasets</li>
+                                <li>Test the biological signal behind your grant question</li>
+                                <li>Generate reproducible figures and proposal-ready evidence</li>
+                                <li>Document limitations, citations, and analysis boundaries</li>
+                                <li>Define the next experiment or analysis milestone</li>
+                            </ul>
+                        </div>
+                        <div class="sc-footer"><span class="mono-tag" style="color: var(--text-faint);">For PIs</span><span class="mono-tag" style="color: var(--text-faint);">Public-data start</span></div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card sc-span-6">
+                        <div>
+                            <div class="sc-header">
+                                <div class="sc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg></div>
+                                <span class="badge badge-core">Defined analysis</span>
+                            </div>
+                            <h3>Bulk transcriptomics &amp; pathway analysis</h3>
+                            <p class="sc-desc">Turn case-control, perturbation, or treatment-response data into a reproducible set of biological findings.</p>
+                            <ul class="sc-bullets">
+                                <li>Sample and metadata quality assessment</li>
+                                <li>Replicate-aware differential expression analysis</li>
+                                <li>Pathway and gene-set interpretation</li>
+                                <li>Publication-ready figures and methods</li>
+                            </ul>
+                        </div>
+                        <div class="sc-footer"><span class="mono-tag" style="color: var(--text-faint);">Single dataset</span><span class="mono-tag" style="color: var(--text-faint);">Clear deliverables</span></div>
+                    </div>
+
+                    <!-- Service 1 -->
+                    <div class="service-card sc-span-6">
+                        <div>
+                            <div class="sc-header">
                                 <div class="sc-icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                                 </div>
-                                <span class="badge badge-core">Core Analysis</span>
+                            <span class="badge badge-core">Primary direction</span>
                             </div>
-                            <h3>Multi-omics Integration</h3>
-                            <p class="sc-desc">Cross-layer regulatory synthesis that reveals what each single modality hides in isolation.</p>
+                            <h3>Single-cell &amp; spatial omics</h3>
+                            <p class="sc-desc">Resolve cell states, rare populations, tissue microenvironments, and treatment responses in complex biological data.</p>
                             <ul class="sc-bullets">
-                                <li>Bulk RNA-seq, scRNA-seq, scATAC-seq, and Spatial Transcriptomics</li>
-                                <li>Large-scale integration across 100+ datasets (scVI, Harmony on Alliance HPC)</li>
-                                <li>Systematic batch correction, doublets filter, and QC validation</li>
-                                <li>Manuscript-ready publication figures with written statistical methods</li>
+                                <li>Cell-state and rare-population characterization</li>
+                                <li>Spatial neighborhoods and cell–cell interaction analysis</li>
+                                <li>Cross-sample integration with explicit QC and limitations</li>
+                                <li>Decision-ready figures and reproducible analysis outputs</li>
                             </ul>
                         </div>
                         <div class="sc-footer">
                             <div>
-                                <span class="sc-price-note">Pricing Frame</span>
-                                <div class="sc-price-tag">From $2,500 – $3,000 USD</div>
+                                <span class="mono-tag" style="color: var(--text-faint);">Primary analysis</span>
                             </div>
                             <span class="mono-tag" style="color: var(--text-faint);">Turnaround: 2–3 Wks</span>
                         </div>
@@ -1547,21 +1952,20 @@
                                 <div class="sc-icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="M12 6v6l4 2"/></svg>
                                 </div>
-                                <span class="badge badge-adv">ML &middot; Rare Cells</span>
+                            <span class="badge badge-adv">Primary direction</span>
                             </div>
-                            <h3>ML Classifier Development</h3>
-                            <p class="sc-desc">Trained and validated machine learning models deployable directly on your incoming datasets.</p>
+                            <h3>Biomarker validation</h3>
+                            <p class="sc-desc">Test whether a molecular signature remains interpretable across cohorts, platforms, or time points.</p>
                             <ul class="sc-bullets">
-                                <li>Automated rare cell-type identification across uncurated cohorts</li>
-                                <li>Out-of-sample validated classification with precision/recall curve reports</li>
-                                <li>Disease subgroup biomarker extraction (healthy vs. disease states)</li>
-                                <li>Packaged deployment scripts for future lab experiments</li>
+                                <li>Independent-cohort and cross-platform validation</li>
+                                <li>Signature reproducibility and transferability assessment</li>
+                                <li>Confounder, subgroup, and longitudinal sensitivity checks</li>
+                                <li>Validation report with clear go / refine / stop decision</li>
                             </ul>
                         </div>
                         <div class="sc-footer">
                             <div>
-                                <span class="sc-price-note">Pricing Frame</span>
-                                <div class="sc-price-tag">From $5,000 USD</div>
+                                <span class="mono-tag" style="color: var(--text-faint);">Independent cohort</span>
                             </div>
                             <span class="mono-tag" style="color: var(--accent);">Model Deployable</span>
                         </div>
@@ -1574,28 +1978,27 @@
                                 <div class="sc-icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/><circle cx="18" cy="6" r="3"/><line x1="15.5" y1="8.5" x2="8.5" y2="15.5"/><circle cx="6" cy="18" r="3"/></svg>
                                 </div>
-                                <span class="badge badge-adv">Epigenomics</span>
+                            <span class="badge badge-adv">Primary direction</span>
                             </div>
-                            <h3>Regulatory Network Reconstruction</h3>
-                            <p class="sc-desc">From multi-modal data, identify the causal transcription factors and enhancers governing phenotype.</p>
+                            <h3>Multi-omics mechanism</h3>
+                            <p class="sc-desc">Connect molecular layers and clinical phenotypes to prioritize mechanisms and the next experiment.</p>
                             <ul class="sc-bullets">
-                                <li>scMultiome (paired RNA + ATAC) joint manifold and accessibility mapping</li>
-                                <li>Peak-to-gene linkage with TF binding motif enrichment</li>
-                                <li>Prioritized candidate enhancer lists for in vivo validation experiments</li>
-                                <li>Cross-species conservation analysis (e.g., Zebrafish &harr; Mouse &harr; Human)</li>
+                                <li>Transcriptomics, epigenomics, proteomics, and phenotype integration</li>
+                                <li>Cross-layer agreement and mechanism prioritization</li>
+                                <li>Candidate pathways, regulators, and experimental hypotheses</li>
+                                <li>Reproducible figures, intermediate matrices, and methods</li>
                             </ul>
                         </div>
                         <div class="sc-footer">
                             <div>
-                                <span class="sc-price-note">Pricing Frame</span>
-                                <div class="sc-price-tag">From $3,000 – $3,500 USD</div>
+                                <span class="mono-tag" style="color: var(--text-faint);">Multiple evidence layers</span>
                             </div>
                             <span class="mono-tag" style="color: var(--accent);">High Impact Target</span>
                         </div>
                     </div>
 
-                    <!-- Service 4 -->
-                    <div class="service-card sc-span-6-alt">
+                    <!-- Predictive cell fate modelling remains secondary until a clear buyer and delivery path are established. -->
+                    <div class="service-card sc-span-6-alt service-secondary">
                         <div>
                             <div class="sc-header">
                                 <div class="sc-icon">
@@ -1614,11 +2017,29 @@
                         </div>
                         <div class="sc-footer">
                             <div>
-                                <span class="sc-price-note">Pricing Frame</span>
-                                <div class="sc-price-tag">Custom Scope / Milestones</div>
+                                <span class="mono-tag" style="color: var(--text-faint);">Advanced analysis</span>
                             </div>
                             <span class="mono-tag" style="color: var(--text-faint);">Grant / Core Fit</span>
                         </div>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="service-card sc-span-6-alt sc-flagship">
+                        <div>
+                            <div class="sc-header">
+                                <div class="sc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3h6M10 3v5l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V3"/><path d="M8 15h8"/></svg></div>
+                                <span class="badge badge-adv">Advanced scope</span>
+                            </div>
+                            <h3>Integrated mechanism &amp; experimental prioritization</h3>
+                            <p class="sc-desc">Resolve disagreement across molecular layers and produce a ranked, defensible plan for the next experiment.</p>
+                            <ul class="sc-bullets">
+                                <li>Integrated transcriptomic, epigenomic, proteomic, and metabolomic evidence</li>
+                                <li>Clinical or phenotypic context and covariate review</li>
+                                <li>Ranked mechanisms, targets, and candidate experiments</li>
+                                <li>Evidence matrix, uncertainty, and stopping criteria</li>
+                            </ul>
+                        </div>
+                        <div class="sc-footer"><span class="mono-tag" style="color: var(--accent);">Experiment prioritization</span><span class="mono-tag" style="color: var(--accent);">Highest integration</span></div>
                     </div>
                 </div>
             </div>
@@ -1721,17 +2142,16 @@
                 <div class="scoper-box" id="scoper">
                     <div class="scoper-grid">
                         <div class="scoper-left">
-                            <span class="mono-tag" style="color: var(--accent);">Interactive Estimator</span>
-                            <h3>What is your current data state?</h3>
-                            <p>Select your experimental setup to view recommended deliverables, pricing frame, and timeline.</p>
+                            <span class="mono-tag" style="color: var(--accent);">Project scope</span>
+                            <h3>What decision does your data need to support?</h3>
+                            <p>Select the closest project type to see the likely deliverable and timeline. Public-data analysis can also support proposal-ready preliminary evidence. Final pricing follows a short scope review.</p>
                             <div class="data-select-pills">
-                                <button class="pill-btn active" onclick="setScope(0)">Bulk RNA-seq</button>
-                                <button class="pill-btn" onclick="setScope(1)">Single-Cell (scRNA)</button>
-                                <button class="pill-btn" onclick="setScope(2)">scMultiome (RNA+ATAC)</button>
-                                <button class="pill-btn" onclick="setScope(3)">Spatial Transcriptomics</button>
-                                <button class="pill-btn" onclick="setScope(4)">Hi-C / 3D Genomics</button>
-                                <button class="pill-btn" onclick="setScope(5)">Virtual Screening &amp; Target ML</button>
-                                <button class="pill-btn" onclick="setScope(6)">Multi-Cohort Atlas / ML</button>
+                                <button class="pill-btn active" onclick="setScope(0)">Grant preliminary evidence</button>
+                                <button class="pill-btn" onclick="setScope(1)">Bulk transcriptomics</button>
+                                <button class="pill-btn" onclick="setScope(2)">Single-cell / spatial</button>
+                                <button class="pill-btn" onclick="setScope(3)">Biomarker validation</button>
+                                <button class="pill-btn" onclick="setScope(4)">Multi-omics mechanism</button>
+                                <button class="pill-btn" onclick="setScope(5)">Experiment prioritization</button>
                             </div>
                             <a href="https://calendly.com/zqzneptune/30min" target="_blank" rel="noopener" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
                                 Confirm Scope with 30-min Call &rarr;
@@ -1752,8 +2172,8 @@
                                 <span class="result-v" id="res-deliv">QC, DESeq2, GSEA Heatmaps, Methods</span>
                             </div>
                             <div class="result-row">
-                                <span class="result-k">Estimated Investment:</span>
-                                <span class="result-v" style="color: var(--accent);" id="res-price">From $2,500 USD (Fixed)</span>
+                                <span class="result-k">Pricing:</span>
+                                <span class="result-v" style="color: var(--accent);" id="res-price">Quoted after scope review</span>
                             </div>
                         </div>
                     </div>
@@ -1790,22 +2210,22 @@
 
                     <!-- Right Bio Content -->
                     <div class="about-text">
-                        <span class="section-eyebrow">Academic Foundation</span>
+                        <span class="section-eyebrow">For research labs</span>
                         <h2>Scientist-to-scientist computational partnership.</h2>
                         <p>
-                            I am a computational systems biologist working on predictive models of cell fate decision-making. My research addresses the fundamental question that standard pipelines overlook: <strong>what will this injured or perturbed cell decide &mdash; repair or fibrosis, response or resistance, differentiation or malignancy?</strong>
+                            My work is grounded in more than a decade of computational genomics research, including publications in <em>Molecular Cell</em>, <em>Nature Biotechnology</em>, and <em>Nature Communications</em>.
                         </p>
                         <p>
-                            With 15+ years of computational genomics research and senior author publications in <em>Molecular Cell</em>, <em>Nature Biotechnology</em>, and <em>Nature Communications</em>, I bridge the gap between high-dimensional molecular assays and actionable biological hypotheses.
+                            I work across bulk and single-cell transcriptomics, multi-omics, spatial data, regulatory genomics, and machine-learning workflows. I help research labs turn complex datasets into reproducible analyses, defensible biological conclusions, and clear next-step decisions.
                         </p>
                         <p>
-                            I take on a limited number of service contracts each quarter. Every engagement operates under a <strong>strict fixed-price, milestone-governed scope</strong> &mdash; with 100% reproducible Conda/Docker scripts, clean intermediate matrices, and publication-ready figures.
+                            I take on a limited number of service contracts each quarter. Every engagement operates under a <strong>fixed-price, milestone-governed scope</strong> &mdash; with reproducible Conda/Docker environments, clean intermediate matrices, publication-ready figures, and an explicit account of what the data can and cannot support.
                         </p>
 
                         <div class="contact-links-row">
-                            <a href="mailto:zqzneptune@gmail.com" class="contact-chip">
+                            <a href="#" class="contact-chip js-email-link">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                                zqzneptune@gmail.com
+                                Contact by email
                             </a>
                             <a href="https://www.linkedin.com/in/qingzhou-zhang-330094395/" target="_blank" rel="noopener" class="contact-chip">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63 1.63-.73 1.63-1.63-.73-1.63-1.63-1.63Z"/></svg>
@@ -1826,15 +2246,18 @@
             <div class="container">
                 <div class="contact-panel">
                     <span class="mono-tag" style="color: var(--accent); margin-bottom: 12px; display: block;">Direct Scoping</span>
-                    <h2>Start with a 30-minute scoping call.</h2>
+                    <h2>Start with one current research question.</h2>
                     <p>
-                        Send a brief paragraph about your dataset and biological question. I will provide an honest feasibility assessment and a fixed-price proposal within 48 hours &mdash; before any commitment.
+                        Send a brief paragraph about your current dataset—or the grant question you want to test with public data—along with the decision you need to make. I will first assess whether the project is a fit, then define a fixed-scope proposal before any commitment. I can discuss timing, NDA, data access, and procurement requirements during the call.
                     </p>
                     <a class="btn-primary cta-large" href="https://calendly.com/zqzneptune/30min" target="_blank" rel="noopener">
                         Schedule a 30-Min Scoping Call &rarr;
                     </a>
                     <div class="email-direct">
-                        Or email your project description to: <a href="mailto:zqzneptune@gmail.com">zqzneptune@gmail.com</a>
+                        Or email your project description via <a href="#" class="js-email-link">email</a>.
+                    </div>
+                    <div class="email-direct" style="margin-top: 12px;">
+                        Referring a colleague? <a href="#" class="js-email-link js-referral-email">Make an introduction by email</a> with their research question. I will assess fit without obligation.
                     </div>
                 </div>
             </div>
@@ -1844,19 +2267,31 @@
     <!-- ===== Footer ===== -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <div>&copy; 2026 Dr. Qingzhou Zhang. All rights reserved.</div>
+            <div>&copy; 2025&ndash;2026 Dr. Qingzhou Zhang. All rights reserved.</div>
             <div class="footer-nav">
                 <a href="#services">Services</a>
                 <a href="#work">Past Work</a>
                 <a href="https://zqzneptune.github.io" target="_blank" rel="noopener">Academic Bio</a>
                 <a href="https://www.linkedin.com/in/qingzhou-zhang-330094395/" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="mailto:zqzneptune@gmail.com">Email</a>
+                <a href="#" class="js-email-link">Email</a>
             </div>
         </div>
     </footer>
 
     <!-- ===== Interactive JS Engine ===== -->
     <script>
+        // Lightweight email obfuscation for basic crawler protection
+        (() => {
+            const mailbox = ["zqzneptune", "gmail.com"];
+            const email = mailbox.join("@");
+            document.querySelectorAll(".js-email-link").forEach(link => {
+                link.href = `mailto:${email}`;
+                if (link.classList.contains("js-referral-email")) {
+                    link.href += "?subject=Introduction%20to%20a%20research%20lab";
+                }
+            });
+        })();
+
         // Theme Toggle Engine
         const themeToggle = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
@@ -1952,48 +2387,12 @@
 
         // ===== Interactive Scope Estimator Data =====
         const scopeData = [
-            {
-                tier: "Core Bulk RNA-seq & Pathway Modeling",
-                time: "10 – 14 Business Days",
-                deliv: "QC, Salmon TPM, DESeq2, GSEA/KEGG Heatmaps, Publication-ready Figures",
-                price: "From $2,500 USD (Fixed-Price)"
-            },
-            {
-                tier: "Single-Cell Transcriptomics (scRNA-seq)",
-                time: "2 – 3 Weeks",
-                deliv: "Cell Ranger / QC, scVI / Harmony Integration, Annotated Cell Atlas, CellChat",
-                price: "From $3,000 USD"
-            },
-            {
-                tier: "scMultiome (Paired scRNA + scATAC)",
-                time: "3 – 4 Weeks",
-                deliv: "Joint Embedding, Peak-to-Gene Cis-Links, TF Motif Enrichment, Enhancer Prioritization",
-                price: "From $3,000 USD"
-            },
-            {
-                tier: "Spatial Transcriptomics & Niche Crosstalk",
-                time: "3 – 4 Weeks",
-                deliv: "10x Visium HD / Xenium Deconvolution, Squidpy Spatial Graphs, Ligand-Receptor Maps",
-                price: "From $3,000 USD"
-            },
-            {
-                tier: "Hi-C / 3D Chromatin Conformation",
-                time: "3 – 5 Weeks",
-                deliv: "HiC-Pro / Juicer Pipeline, TAD Boundary Calling, Chromatin Loop Analysis, Contact Heatmaps",
-                price: "From $3,500 USD"
-            },
-            {
-                tier: "Virtual Screening & In Silico Perturbation",
-                time: "4 – 6 Weeks (Milestone-based)",
-                deliv: "Target Vulnerability Modeling, Perturb-seq Mapping, Compound Docking / Affinity Ranking",
-                price: "Custom Scope (Milestone-based)"
-            },
-            {
-                tier: "Multi-Cohort ML Classifier & Atlas",
-                time: "4 – 6 Weeks (Milestone-based)",
-                deliv: "Multi-Cohort Harmonization, Trained Rare Cell Model, Out-of-Sample Validation Package",
-                price: "Custom Scope (e.g. $8,000+ USD)"
-            }
+            { tier: "Grant-ready preliminary evidence", time: "1 – 2 Weeks", deliv: "Public-data options, reproducible evidence, limitations, decision points", price: "Quoted after scope review" },
+            { tier: "Bulk transcriptomics & pathway analysis", time: "2 – 3 Weeks", deliv: "QC, differential expression, pathway interpretation, figures", price: "Quoted after scope review" },
+            { tier: "Single-cell & spatial omics", time: "3 – 4 Weeks", deliv: "Cell states, neighborhoods, condition comparison, validation plan", price: "Quoted after scope review" },
+            { tier: "Biomarker validation", time: "3 – 5 Weeks", deliv: "Independent testing, stability checks, uncertainty, decision memo", price: "Quoted after scope review" },
+            { tier: "Multi-omics mechanism", time: "4 – 6 Weeks", deliv: "RNA, chromatin, protein, metabolite, and phenotype integration", price: "Quoted after scope review" },
+            { tier: "Integrated mechanism & experiment prioritization", time: "4 – 8 Weeks", deliv: "Ranked mechanisms, candidates, evidence matrix, follow-up plan", price: "Quoted after scope review" }
         ];
 
         function setScope(index) {
